@@ -1,0 +1,19 @@
+{
+  "name": "campus-kit-loans",
+  "version": "1.0.0",
+  "description": "Cloud-native campus equipment loan app (EC2 + ALB + CloudFront + DynamoDB + Lambda)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/crud-test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.600.0",
+    "@aws-sdk/lib-dynamodb": "^3.600.0",
+    "aws-jwt-verify": "^4.0.1",
+    "express": "^4.19.2"
+  }
+}

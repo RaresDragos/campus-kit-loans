@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Kit Loans</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Campus Kit Loans</h1>
+      <p class="subtitle">Borrow, track, extend and return campus equipment</p>
+    </div>
+    <div id="user-bar" hidden>
+      <span id="user-email"></span>
+      <span id="user-role" class="role"></span>
+      <button type="button" id="logout" class="secondary small">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- LOGIN (shown when nobody is logged in) -->
+    <section id="login-view" class="card login" hidden>
+      <h2>Log in</h2>
+
+      <!-- On AWS: Amazon Cognito -->
+      <div id="cognito-login" hidden>
+        <p class="muted">Sign in with your university account. Login is handled securely by Amazon Cognito.</p>
+        <button type="button" id="cognito-btn">Log in with Amazon Cognito</button>
+      </div>
+
+      <!-- Local testing only -->
+      <form id="local-login" hidden>
+        <p class="warning">Local test login: only works on your laptop, never on AWS.</p>
+        <label>Email
+          <input id="local-email" type="email" required value="staff@uni.ac.uk">
+        </label>
+        <label>Role
+          <select id="local-role">
+            <option value="staff">Staff (full access)</option>
+            <option value="student">Student (own loans only)</option>
+          </select>
+        </label>
+        <button type="submit">Log in</button>
+      </form>
+      <p id="login-error" class="errors" role="alert"></p>
+    </section>
+
+    <!-- APP (shown after login) -->
+    <div id="app-view" hidden>
+      <!-- CREATE / UPDATE form -->
+      <section class="card">
+        <h2 id="form-title">New loan</h2>
+        <form id="loan-form" novalidate>
+          <input type="hidden" id="id">
+          <div class="grid">
+            <label>Student name
+              <input id="studentName" required maxlength="80" placeholder="Jane Smith">
+            </label>
+            <label>Student ID
+              <input id="studentId" required maxlength="12" placeholder="S1234567">
+            </label>
+            <label>Email
+              <input id="email" type="email" required placeholder="jane@student.ac.uk">
+            </label>
+            <label>Equipment
+              <select id="equipment" required></select>
+            </label>
+            <label>Borrow date
+              <input id="borrowDate" type="date" required>
+            </label>
+            <label>Return by
+              <input id="returnDate" type="date" required>
+            </label>
+            <label class="staff-only">Status
+              <select id="status" required></select>
+            </label>
+            <label class="wide">Notes (optional)
+              <textarea id="notes" maxlength="300" rows="2" placeholder="e.g. includes charger and case"></textarea>
+            </label>
+          </div>
+          <p id="form-errors" class="errors" role="alert"></p>
+          <div class="actions">
+            <button type="submit" id="submit-btn">Create loan</button>
+            <button type="button" id="cancel-edit" class="secondary" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- READ list -->
+      <section class="card">
+        <div class="row">
+          <h2 id="list-title">Loans</h2>
+          <button type="button" id="refresh" class="secondary">Refresh</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Equipment</th><th>Student</th><th>ID</th><th>Borrowed</th><th>Return by</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="list"></tbody>
+        </table>
+        <p id="empty" class="muted">No loans yet.</p>
+      </section>
+
+      <!-- Activity written by Lambda (staff only) -->
+      <section class="card staff-only">
+        <h2>Recent activity <span class="muted small">(recorded by AWS Lambda)</span></h2>
+        <ul id="activity" class="activity"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span id="server-info">Connecting…</span>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

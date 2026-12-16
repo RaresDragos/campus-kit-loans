@@ -1,0 +1,25 @@
+# amplify.yml - Build settings for AWS Amplify Hosting.
+# Amplify reads this file automatically from the root of the GitHub repository.
+#
+# It hosts ONLY the web page (app/public). The API stays on EC2 behind the
+# load balancer and CloudFront.
+#
+# Set these Amplify environment variables in the console
+# (Amplify > your app > Hosting > Environment variables):
+#   API_BASE_URL       = https://d1234abcd.cloudfront.net
+#   COGNITO_DOMAIN     = https://campus-kit-xxxx.auth.eu-west-2.amazoncognito.com
+#   COGNITO_CLIENT_ID  = 1abc2defgh3ijk4lmnop5qrst
+# None of these are secrets: they are public settings the browser needs.
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - echo "API = ${API_BASE_URL} | Cognito = ${COGNITO_DOMAIN}"
+        - echo "window.APP_CONFIG = {apiBase:'${API_BASE_URL}',cognitoDomain:'${COGNITO_DOMAIN}',cognitoClientId:'${COGNITO_CLIENT_ID}'};" > app/public/config.js
+  artifacts:
+    baseDirectory: app/public
+    files:
+      - '**/*'
+  cache:
+    paths: []
